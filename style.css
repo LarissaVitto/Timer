@@ -1,0 +1,106 @@
+:root {
+    --cor_fundo: #ffefe8;
+    --cor_timer: #76f1ff;
+    --cor_timer_progresso: #76ffa6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cor_fundo);
+    font-family: "Gochi Hand", cursive;
+    font-weight: 400;
+}
+
+h1 {
+    text-align: center;
+    font-size: 4rem;
+    margin: 1.5rem 0 0;
+}
+
+
+.area-principal {
+    flex: 1;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.coluna-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* TIMER */
+.timer {
+    position: relative;
+    width: min(320px, 80vw);
+    aspect-ratio: 1;
+}
+
+.timer svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); /* começa no topo */
+}
+
+.timer circle {
+    fill: none;
+    stroke-width: 5;
+}
+
+.timer-fundo {
+    stroke: var(--cor_timer);
+}
+
+.timer-progresso {
+    stroke: var(--cor_timer_progresso);
+    stroke-dasharray: 282.74; /* 2 * π * 45 */
+    stroke-dashoffset: 70;    /* valor de teste, o JS vai controlar */
+}
+
+/* TEMPO */
+#tempo {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 4.5rem;
+}
+
+/* IMG */
+.personagem img {
+    width: 300px;
+    max-width: 30vw;
+    height: auto;
+}
+
+/* BOTÕES */
+button {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 3rem;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* CONTROLE DE TEMPO */
+.ajuste-tempo {
+    position: fixed;
+    left: 4rem;
+    bottom: 2rem;
+    font-size: 2rem;
+}
+
+.ajuste-tempo button {
+    font-size: 2rem;
+}
